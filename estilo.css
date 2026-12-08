@@ -45,8 +45,6 @@ html{scroll-padding-top:var(--altura-topo,8rem)}
 .contato-acoes a{overflow-wrap:anywhere}
 
 .contato-formulario{flex:1 0 100%;min-width:0}
-.contato-formulario summary{cursor:pointer}
-.contato-formulario summary::after{content:" +";margin-left:.4em}
 .contato-formulario[open] summary::after{content:" −"}
 .contato-formulario form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
 .contato-formulario label{display:grid;gap:.35rem;font-weight:650}
@@ -57,3 +55,8 @@ html{scroll-padding-top:var(--altura-topo,8rem)}
 .contato-formulario button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:750}
 .contato-formulario :is(summary,button,input,textarea):focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 @media(max-width:620px){.contato-formulario form{grid-template-columns:1fr}}
+
+.contato-acoes{display:grid;justify-items:start}
+.contato-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.contato-botoes button{border:0;cursor:pointer;font:inherit;font-weight:750}
+.contato-botoes button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}

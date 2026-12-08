@@ -68,3 +68,12 @@ if (topo) {
   sincronizarAltura();
   new ResizeObserver(sincronizarAltura).observe(topo);
 }
+
+const formulario = document.getElementById('contato-formulario');
+const botaoEmail = document.querySelector('[aria-controls="contato-formulario"]');
+if (formulario && botaoEmail) {
+  botaoEmail.addEventListener('click', () => {
+    formulario.hidden = !formulario.hidden;
+    botaoEmail.setAttribute('aria-expanded', String(!formulario.hidden));
+  });
+}
