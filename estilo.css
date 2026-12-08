@@ -58,5 +58,5 @@ html{scroll-padding-top:var(--altura-topo,8rem)}
 
 .contato-acoes{display:grid;justify-items:start}
 .contato-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
-.contato-botoes button{border:0;cursor:pointer;font:inherit;font-weight:750}
+.contato-botoes .botao{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;cursor:pointer;font:inherit;font-weight:750;text-align:center}
 .contato-botoes button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
