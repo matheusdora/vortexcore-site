@@ -1,0 +1,70 @@
+const canvas = document.querySelector('#calor');
+const ctx = canvas.getContext('2d');
+const liberado = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+let ponteiro, quadro, largura, altura, ultimaRolagem = scrollY;
+const pontos = [];
+function ajustar() {
+  largura = innerWidth; altura = innerHeight;
+  const escala = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = largura * escala; canvas.height = altura * escala;
+  ctx.setTransform(escala, 0, 0, escala, 0, 0);
+}
+function pintar(agora) {
+  ctx.clearRect(0, 0, largura, altura);
+  while (pontos.length && agora - pontos[0].hora > 720) pontos.shift();
+  for (const ponto of pontos) {
+    const vida = Math.max(0, 1 - (agora - ponto.hora) / 720);
+    const raio = ponto.raio * (1.1 - vida * .25);
+    const brilho = ctx.createRadialGradient(ponto.x, ponto.y, 0, ponto.x, ponto.y, raio);
+    brilho.addColorStop(0, 'rgba(255,175,64,' + vida * .27 + ')');
+    brilho.addColorStop(.42, 'rgba(255,65,58,' + vida * .13 + ')');
+    brilho.addColorStop(1, 'rgba(135,40,170,0)');
+    ctx.fillStyle = brilho;
+    ctx.fillRect(ponto.x-raio,ponto.y-raio,raio*2,raio*2);
+  }
+  quadro = pontos.length ? requestAnimationFrame(pintar) : undefined;
+}
+function calor(x,y,raio) {
+  pontos.push({x,y,raio,hora:performance.now()});
+  if(pontos.length>18) pontos.shift();
+  if(!quadro) quadro=requestAnimationFrame(pintar);
+}
+if (ctx) {
+  ajustar();
+  addEventListener('resize', ajustar);
+  addEventListener('pointermove', ({clientX:x,clientY:y,pointerType}) => {
+    if (!liberado.matches || pointerType === 'touch') return;
+    if (!ponteiro || Math.hypot(x-ponteiro.x,y-ponteiro.y)>9) {ponteiro={x,y};calor(x,y,92);}
+  }, {passive:true});
+  addEventListener('scroll', () => {
+    if (liberado.matches && ponteiro && Math.abs(scrollY-ultimaRolagem)>12) {
+      calor(ponteiro.x,ponteiro.y,142);
+      ultimaRolagem=scrollY;
+    }
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', () => {ponteiro=undefined;});
+}
+
+const faixa = document.querySelector('.tecnologias-faixa');
+const movimento = matchMedia('(prefers-reduced-motion: no-preference)');
+if (faixa) {
+  const copia = faixa.firstElementChild.cloneNode(true);
+  copia.setAttribute('aria-hidden', 'true');
+  function configurarFaixa() {
+    faixa.toggleAttribute('data-animada', movimento.matches);
+    if (movimento.matches) faixa.append(copia);
+    else copia.remove();
+  }
+  movimento.addEventListener('change', configurarFaixa);
+  configurarFaixa();
+}
+
+
+const topo = document.querySelector('.topo');
+if (topo) {
+  const sincronizarAltura = () => {
+    document.documentElement.style.setProperty('--altura-topo', topo.offsetHeight + 'px');
+  };
+  sincronizarAltura();
+  new ResizeObserver(sincronizarAltura).observe(topo);
+}
