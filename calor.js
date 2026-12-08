@@ -10,7 +10,8 @@ if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     const abertura = document.createElement("div");
     abertura.className = "abertura-vortex";
     abertura.setAttribute("aria-hidden", "true");
-    abertura.innerHTML = '<img src="simbolo.png" alt="" width="288" height="288"><strong>Vortex<span>Core</span></strong>';
+    abertura.innerHTML = '<img alt="" width="288" height="288"><strong>Vortex<span>Core</span></strong>';
+    abertura.querySelector('img').src = document.querySelector('.marca img').src;
     const removerAbertura = () => abertura.remove();
     abertura.addEventListener("animationend", (evento) => {
       if (evento.target === abertura) removerAbertura();

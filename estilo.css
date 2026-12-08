@@ -9,7 +9,7 @@
 .tecnologias-lista{list-style:none;margin:0;padding:.35rem 0}
 .tecnologias-lista li{display:flex;align-items:center;gap:.65rem;padding:.75rem 1rem;white-space:nowrap;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);font-weight:650}
 .tecnologias-lista img{object-fit:contain}
-.tecnologias-lista img[src$="amazonwebservices.svg"]{background:#fff;border-radius:.2rem;padding:.15rem}
+.tecnologias-lista .tecnologia-aws{background:#fff;border-radius:.2rem;padding:.15rem}
 .tecnologias-janela:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
   .tecnologias-faixa[data-animada]{animation:percorrer-tecnologias 32s linear infinite}
