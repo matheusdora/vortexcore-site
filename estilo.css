@@ -60,3 +60,11 @@ html{scroll-padding-top:var(--altura-topo,8rem)}
 .contato-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
 .contato-botoes .botao{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;cursor:pointer;font:inherit;font-weight:750;text-align:center}
 .contato-botoes button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+
+.abertura-vortex{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:.45rem;margin:0;background:radial-gradient(ellipse at center,#321640,var(--bg) 66%);pointer-events:none;animation:revelar-site 1.55s ease both}
+.abertura-vortex img{width:clamp(10rem,29vw,18rem);height:auto;animation:entrada-vortex .62s cubic-bezier(.18,.72,.27,1) both}
+.abertura-vortex strong{font-size:clamp(2rem,7vw,3.9rem);line-height:1;letter-spacing:-.06em;animation:entrada-vortex .62s .1s cubic-bezier(.18,.72,.27,1) both}
+.abertura-vortex span{color:var(--hot)}
+@keyframes entrada-vortex{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes revelar-site{0%,69%{opacity:1;visibility:visible}99%{visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.abertura-vortex{display:none}}

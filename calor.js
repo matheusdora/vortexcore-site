@@ -1,3 +1,25 @@
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  let mostrarAbertura = true;
+  try {
+    mostrarAbertura = sessionStorage.getItem("vortexcore-abertura") !== "vista";
+    if (mostrarAbertura) sessionStorage.setItem("vortexcore-abertura", "vista");
+  } catch {
+    // A abertura também funciona se o navegador bloquear o armazenamento.
+  }
+  if (mostrarAbertura) {
+    const abertura = document.createElement("div");
+    abertura.className = "abertura-vortex";
+    abertura.setAttribute("aria-hidden", "true");
+    abertura.innerHTML = '<img src="simbolo.png" alt="" width="288" height="288"><strong>Vortex<span>Core</span></strong>';
+    const removerAbertura = () => abertura.remove();
+    abertura.addEventListener("animationend", (evento) => {
+      if (evento.target === abertura) removerAbertura();
+    });
+    document.body.prepend(abertura);
+    setTimeout(removerAbertura, 2000);
+  }
+}
+
 const canvas = document.querySelector('#calor');
 const ctx = canvas.getContext('2d');
 const liberado = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
